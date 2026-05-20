@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngữ pháp HSK1 – Giáo trình chuẩn (45 điểm)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', 'Arial', sans-serif; background: #f4f6fb; color: #222; }
+
+  /* HEADER */
+  .main-header {
+    background: linear-gradient(135deg,#1a3a5c 0%,#2e6da4 60%,#1abc9c 100%);
+    color: white; padding: 32px 24px 20px; text-align: center;
+  }
+  .main-header h1 { font-size: 1.9em; font-weight: 800; margin-bottom: 6px; }
+  .main-header p { font-size: 0.97em; opacity: 0.88; margin-bottom: 14px; }
+  .header-stats { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+  .stat-box { background: rgba(255,255,255,0.18); border-radius: 10px; padding: 10px 20px; text-align: center; }
+  .stat-box .snum { font-size: 1.7em; font-weight: 800; }
+  .stat-box .slbl { font-size: 0.78em; opacity: 0.9; }
+
+  /* SEARCH */
+  .search-bar { background: white; padding: 16px 24px; box-shadow: 0 2px 8px #0001; position: sticky; top: 0; z-index: 100; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .search-bar input { flex: 1; min-width: 200px; padding: 10px 16px 10px 36px; border: 2px solid #dde3f0; border-radius: 24px; font-size: 0.95em; outline: none; transition: border 0.2s; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat 10px center / 16px; }
+  .search-bar input:focus { border-color: #2e6da4; }
+  .search-bar label { font-size: 0.88em; color: #666; white-space: nowrap; }
+
+  /* TOC */
+  .toc-wrap { padding: 14px 20px; background: white; border-bottom: 1px solid #eee; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .toc-label { font-size: 0.82em; color: #888; font-weight: 600; margin-right: 4px; }
+  .toc-item { padding: 4px 14px; border-radius: 20px; border: 2px solid; font-size: 0.82em; font-weight: 700; text-decoration: none; transition: all 0.18s; background: white; }
+  .toc-item:hover { opacity: 0.7; }
+
+  /* CONTAINER */
+  .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 50px; }
+
+  /* LESSON SECTION */
+  .lesson-section { margin-bottom: 30px; }
+  .lesson-heading {
+    display: flex; align-items: center; gap: 12px; padding: 12px 18px;
+    border-radius: 10px 10px 0 0; color: white; flex-wrap: wrap;
+  }
+  .lh-num { background: rgba(255,255,255,0.25); border-radius: 20px; padding: 3px 14px; font-weight: 800; font-size: 0.9em; }
+  .lh-title { flex: 1; font-weight: 700; font-size: 1em; }
+  .lh-count { background: rgba(255,255,255,0.18); border-radius: 20px; padding: 2px 12px; font-size: 0.8em; }
+
+  /* GRAMMAR CARD */
+  .grammar-card { background: white; border-radius: 0; border-bottom: 1px solid #f0f2f8; overflow: hidden; }
+  .grammar-card:last-child { border-radius: 0 0 10px 10px; border-bottom: none; box-shadow: 0 3px 10px #0001; }
+
+  .card-header {
+    display: flex; align-items: flex-start; gap: 12px; padding: 14px 18px 10px;
+    background: #fafbff;
+  }
+  .gid { background: #2e6da4; color: white; border-radius: 6px; padding: 2px 10px; font-size: 0.78em; font-weight: 800; white-space: nowrap; margin-top: 2px; }
+  .gnames { display: flex; flex-direction: column; gap: 2px; }
+  .gname-zh { font-size: 1.05em; font-weight: 700; color: #1a3a5c; }
+  .gname-vn { font-size: 0.85em; color: #666; font-style: italic; }
+
+  .card-body { padding: 10px 18px 16px; }
+
+  .jiegou-box { display: flex; align-items: baseline; gap: 10px; background: #f0f5ff; border-radius: 8px; padding: 8px 14px; margin-bottom: 10px; flex-wrap: wrap; }
+  .jiegou-label { background: #2e6da4; color: white; border-radius: 4px; padding: 1px 8px; font-size: 0.75em; font-weight: 700; white-space: nowrap; }
+  .jiegou-text { font-size: 0.9em; color: #1a3a5c; font-family: monospace; font-weight: 600; }
+
+  .note-text { font-size: 0.88em; color: #444; line-height: 1.6; margin-bottom: 12px; }
+
+  .example-wrap { border: 1px solid #e8eef8; border-radius: 8px; overflow: hidden; }
+  .ex-label { background: #2e6da4; color: white; padding: 5px 14px; font-size: 0.78em; font-weight: 700; }
+  .ex-table { width: 100%; border-collapse: collapse; }
+  .ex-table tr { border-bottom: 1px solid #f0f4fc; }
+  .ex-table tr:last-child { border-bottom: none; }
+  .ex-table tr:hover { background: #f5f8ff; }
+  .ex-table td { padding: 8px 12px; vertical-align: top; }
+  .ex-zh { font-size: 1.15em; color: #c0392b; font-weight: 700; white-space: nowrap; width: 38%; }
+  .ex-py { font-size: 0.82em; color: #2e6da4; font-style: italic; width: 32%; }
+  .ex-vn { font-size: 0.85em; color: #333; width: 30%; }
+
+  .no-result { text-align: center; padding: 40px; color: #aaa; font-size: 1em; display: none; }
+
+  /* SCROLL TO TOP */
+  .back-top { position: fixed; bottom: 24px; right: 20px; background: #2e6da4; color: white; border: none; border-radius: 50%; width: 44px; height: 44px; font-size: 1.3em; cursor: pointer; box-shadow: 0 2px 8px #0003; display: none; z-index: 200; }
+  .back-top.show { display: flex; align-items: center; justify-content: center; }
+
+  @media (max-width: 600px) {
+    .ex-table, .ex-table tbody, .ex-table tr, .ex-table td { display: block; width: 100%; }
+    .ex-table tr { padding: 6px 10px; }
+    .ex-zh { font-size: 1.1em; }
+  }
+</style>
+</head>
+<body>
+
+<div class="main-header">
+  <h1>📖 Ngữ Pháp HSK1</h1>
+  <p>Giáo trình chuẩn HSK 1 – Tổng hợp đầy đủ với ví dụ minh họa</p>
+  <div class="header-stats">
+    <div class="stat-box"><div class="snum">45</div><div class="slbl">Điểm ngữ pháp</div></div>
+    <div class="stat-box"><div class="snum">13</div><div class="slbl">Bài học</div></div>
+    <div class="stat-box"><div class="snum">135</div><div class="slbl">Câu ví dụ</div></div>
+    <div class="stat-box"><div class="snum">Bài 3→15</div><div class="slbl">Phạm vi</div></div>
+  </div>
+</div>
+
+<div class="search-bar">
+  <input type="text" id="gram-search" placeholder="🔍 Tìm ngữ pháp, cấu trúc, ví dụ..." oninput="filterGrammar()">
+  <label id="result-count">Đang hiển thị 45 điểm ngữ pháp</label>
+</div>
+
+<div class="toc-wrap">
+  <span class="toc-label">Chuyển đến:</span>
+  <a class="toc-item" href="#lesson3" style="border-color:#e74c3c;color:#e74c3c">Bài 3</a>
+<a class="toc-item" href="#lesson4" style="border-color:#e67e22;color:#e67e22">Bài 4</a>
+<a class="toc-item" href="#lesson5" style="border-color:#f1c40f;color:#f1c40f">Bài 5</a>
+<a class="toc-item" href="#lesson6" style="border-color:#2ecc71;color:#2ecc71">Bài 6</a>
+<a class="toc-item" href="#lesson7" style="border-color:#1abc9c;color:#1abc9c">Bài 7</a>
+<a class="toc-item" href="#lesson8" style="border-color:#3498db;color:#3498db">Bài 8</a>
+<a class="toc-item" href="#lesson9" style="border-color:#9b59b6;color:#9b59b6">Bài 9</a>
+<a class="toc-item" href="#lesson10" style="border-color:#e91e8c;color:#e91e8c">Bài 10</a>
+<a class="toc-item" href="#lesson11" style="border-color:#ff5722;color:#ff5722">Bài 11</a>
+<a class="toc-item" href="#lesson12" style="border-color:#607d8b;color:#607d8b">Bài 12</a>
+<a class="toc-item" href="#lesson13" style="border-color:#00bcd4;color:#00bcd4">Bài 13</a>
+<a class="toc-item" href="#lesson14" style="border-color:#8bc34a;color:#8bc34a">Bài 14</a>
+<a class="toc-item" href="#lesson15" style="border-color:#ff9800;color:#ff9800">Bài 15</a>
+
+</div>
+
+<div class="container">
+  <div id="grammar-container">
+
+  <div class="lesson-section" id="lesson3">
+    <div class="lesson-heading" style="background:#e74c3c">
+      <span class="lh-num">Bài 3</span>
+      <span class="lh-title">你叫什么名字？</span>
+      <span class="lh-count">3 điểm ngữ pháp</span>
+    </div>
+    
+    <div class="grammar-card" id="g3_1">
+      <div class="card-header" style="border-left: 5px solid #e74c3c">
+        <span class="gid">3.1</span>
+        <div class="gnames">
+          <span class="gname-zh">疑问代词「什么」</span>
+          <span class="gname-vn">Đại từ nghi vấn 什么</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">主语 + 动词 + 什么 (+名词)?</span>
+        </div>
+        <p class="note-text">📝 什么 (shénme) dùng trong câu hỏi, có thể đứng một mình làm tân ngữ hoặc kết hợp với danh từ theo sau.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">你叫什么名字？</td>
+            <td class="ex-py">Nǐ jiào shénme míngzi?</td>
+            <td class="ex-vn">Bạn tên gì?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">这是什么？</td>
+            <td class="ex-py">Zhè shì shénme?</td>
+            <td class="ex-vn">Đây là cái gì?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">这是什么书？</td>
+            <td class="ex-py">Zhè shì shénme shū?</td>
+            <td class="ex-vn">Đây là quyển sách gì?</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g3_2">
+      <div class="card-header" style="border-left: 5px solid #e74c3c">
+        <span class="gid">3.2</span>
+        <div class="gnames">
+          <span class="gname-zh">「是」字句</span>
+          <span class="gname-vn">Câu có từ 是</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">主语 + (不)是 + 名词/名词短语</span>
+        </div>
+        <p class="note-text">📝 Câu 是 là câu phán đoán, dùng để diễn đạt 'A là B'. Phủ định thêm 不 trước 是.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">李月是老师。</td>
+            <td class="ex-py">Lǐ Yuè shì lǎoshī.</td>
+            <td class="ex-vn">Lý Nguyệt là giáo viên.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">我是美国人。</td>
+            <td class="ex-py">Wǒ shì Měiguó rén.</td>
+            <td class="ex-vn">Tôi là người Mỹ.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">我不是学生。</td>
+            <td class="ex-py">Wǒ bú shì xuésheng.</td>
+            <td class="ex-vn">Tôi không phải học sinh.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g3_3">
+      <div class="card-header" style="border-left: 5px solid #e74c3c">
+        <span class="gid">3.3</span>
+        <div class="gnames">
+          <span class="gname-zh">用「吗」的疑问句</span>
+          <span class="gname-vn">Câu hỏi có từ 吗</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">陈述句 + 吗？</span>
+        </div>
+        <p class="note-text">📝 吗 là trợ từ nghi vấn, thêm vào cuối câu trần thuật để tạo câu hỏi Yes/No.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">你是老师吗？</td>
+            <td class="ex-py">Nǐ shì lǎoshī ma?</td>
+            <td class="ex-vn">Bạn là giáo viên phải không?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">你是中国人吗？</td>
+            <td class="ex-py">Nǐ shì Zhōngguó rén ma?</td>
+            <td class="ex-vn">Bạn là người Trung Quốc không?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">他是你朋友吗？</td>
+            <td class="ex-py">Tā shì nǐ péngyou ma?</td>
+            <td class="ex-vn">Anh ấy là bạn bạn không?</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lesson-section" id="lesson4">
+    <div class="lesson-heading" style="background:#e67e22">
+      <span class="lh-num">Bài 4</span>
+      <span class="lh-title">她是我的汉语老师</span>
+      <span class="lh-count">3 điểm ngữ pháp</span>
+    </div>
+    
+    <div class="grammar-card" id="g4_1">
+      <div class="card-header" style="border-left: 5px solid #e67e22">
+        <span class="gid">4.1</span>
+        <div class="gnames">
+          <span class="gname-zh">疑问代词「谁」、「哪」</span>
+          <span class="gname-vn">Đại từ nghi vấn 谁 và 哪</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">谁: 主语/宾语 | 哪 + 量词 + 名词</span>
+        </div>
+        <p class="note-text">📝 谁 (shéi) hỏi về người. 哪 (nǎ) dùng trước lượng từ + danh từ hỏi về đối tượng cụ thể trong một nhóm.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">她是谁？</td>
+            <td class="ex-py">Tā shì shéi?</td>
+            <td class="ex-vn">Cô ấy là ai?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">你是哪国人？</td>
+            <td class="ex-py">Nǐ shì nǎ guó rén?</td>
+            <td class="ex-vn">Bạn là người nước nào?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">你的汉语老师是谁？</td>
+            <td class="ex-py">Nǐ de Hànyǔ lǎoshī shì shéi?</td>
+            <td class="ex-vn">Giáo viên tiếng Trung của bạn là ai?</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g4_2">
+      <div class="card-header" style="border-left: 5px solid #e67e22">
+        <span class="gid">4.2</span>
+        <div class="gnames">
+          <span class="gname-zh">结构助词「的」</span>
+          <span class="gname-vn">Trợ từ kết cấu 的</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">定语 + 的 + 名词</span>
+        </div>
+        <p class="note-text">📝 的 nối định ngữ với danh từ trung tâm, chỉ quan hệ sở hữu hoặc tu sức. Khi danh từ chỉ người thân hay xưng hô thì có thể lược bỏ 的.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">她是我的汉语老师。</td>
+            <td class="ex-py">Tā shì wǒ de Hànyǔ lǎoshī.</td>
+            <td class="ex-vn">Cô ấy là giáo viên tiếng Trung của tôi.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">这是我的书。</td>
+            <td class="ex-py">Zhè shì wǒ de shū.</td>
+            <td class="ex-vn">Đây là sách của tôi.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">她是我妈妈。</td>
+            <td class="ex-py">Tā shì wǒ māma.</td>
+            <td class="ex-vn">Cô ấy là mẹ tôi. (lược 的)</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g4_3">
+      <div class="card-header" style="border-left: 5px solid #e67e22">
+        <span class="gid">4.3</span>
+        <div class="gnames">
+          <span class="gname-zh">疑问助词「呢」(1)</span>
+          <span class="gname-vn">Trợ từ nghi vấn 呢 (1)</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">A + 呢？ (tiếp nối câu hỏi trước)</span>
+        </div>
+        <p class="note-text">📝 呢 đứng sau danh từ/đại từ để hỏi ngược lại về đối tượng đó, thường dùng theo mẫu 'A thì sao?' hay 'Còn B thì sao?'.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">我是美国人。你呢？</td>
+            <td class="ex-py">Wǒ shì Měiguó rén. Nǐ ne?</td>
+            <td class="ex-vn">Tôi là người Mỹ. Còn bạn?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">她呢？她是你同学吗？</td>
+            <td class="ex-py">Tā ne? Tā shì nǐ tóngxué ma?</td>
+            <td class="ex-vn">Còn cô ấy? Cô ấy là bạn cùng lớp của bạn không?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">她不是我同学，她是我朋友。</td>
+            <td class="ex-py">Tā bú shì wǒ tóngxué, tā shì wǒ péngyou.</td>
+            <td class="ex-vn">Cô ấy không phải bạn cùng lớp, là bạn tôi.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lesson-section" id="lesson5">
+    <div class="lesson-heading" style="background:#f1c40f">
+      <span class="lh-num">Bài 5</span>
+      <span class="lh-title">她女儿今年二十岁</span>
+      <span class="lh-count">4 điểm ngữ pháp</span>
+    </div>
+    
+    <div class="grammar-card" id="g5_1">
+      <div class="card-header" style="border-left: 5px solid #f1c40f">
+        <span class="gid">5.1</span>
+        <div class="gnames">
+          <span class="gname-zh">疑问代词「几」</span>
+          <span class="gname-vn">Đại từ nghi vấn 几</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">几 + 量词 + 名词？</span>
+        </div>
+        <p class="note-text">📝 几 (jǐ) hỏi số lượng dưới 10 hoặc số lượng không xác định nhỏ. Thường đứng trước lượng từ.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">你家有几口人？</td>
+            <td class="ex-py">Nǐ jiā yǒu jǐ kǒu rén?</td>
+            <td class="ex-vn">Nhà bạn có mấy người?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">今天几号？</td>
+            <td class="ex-py">Jīntiān jǐ hào?</td>
+            <td class="ex-vn">Hôm nay ngày mấy?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">你有几个朋友？</td>
+            <td class="ex-py">Nǐ yǒu jǐ ge péngyou?</td>
+            <td class="ex-vn">Bạn có mấy người bạn?</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g5_2">
+      <div class="card-header" style="border-left: 5px solid #f1c40f">
+        <span class="gid">5.2</span>
+        <div class="gnames">
+          <span class="gname-zh">百以内的数字</span>
+          <span class="gname-vn">Các số dưới 100</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">个位: 一～九 | 十位: 十、二十...九十 | 组合: 二十一</span>
+        </div>
+        <p class="note-text">📝 Cách đọc số: hàng chục đọc trước + 十, hàng đơn vị đọc sau. Số 10 đọc là 十, số 11 là 十一, số 20 là 二十.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">她今年二十岁。</td>
+            <td class="ex-py">Tā jīnnián èrshí suì.</td>
+            <td class="ex-vn">Cô ấy năm nay 20 tuổi.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">我有三十八块钱。</td>
+            <td class="ex-py">Wǒ yǒu sānshíbā kuài qián.</td>
+            <td class="ex-vn">Tôi có 38 tệ.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">我们班有五十个学生。</td>
+            <td class="ex-py">Wǒmen bān yǒu wǔshí ge xuésheng.</td>
+            <td class="ex-vn">Lớp chúng tôi có 50 học sinh.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g5_3">
+      <div class="card-header" style="border-left: 5px solid #f1c40f">
+        <span class="gid">5.3</span>
+        <div class="gnames">
+          <span class="gname-zh">「了」表变化</span>
+          <span class="gname-vn">了 chỉ sự thay đổi</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">句子 + 了 (放在句末)</span>
+        </div>
+        <p class="note-text">📝 了 đặt cuối câu biểu thị sự thay đổi trạng thái hoặc tình huống mới xuất hiện, khác với 了 chỉ hoàn thành đứng sau động từ.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">她女儿今年二十岁了。</td>
+            <td class="ex-py">Tā nǚ'ér jīnnián èrshí suì le.</td>
+            <td class="ex-vn">Con gái cô ấy năm nay đã 20 tuổi rồi.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">我会说汉语了。</td>
+            <td class="ex-py">Wǒ huì shuō Hànyǔ le.</td>
+            <td class="ex-vn">Tôi đã biết nói tiếng Trung rồi.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">天气热了。</td>
+            <td class="ex-py">Tiānqì rè le.</td>
+            <td class="ex-vn">Thời tiết đã nóng rồi.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g5_4">
+      <div class="card-header" style="border-left: 5px solid #f1c40f">
+        <span class="gid">5.4</span>
+        <div class="gnames">
+          <span class="gname-zh">「多大」表示疑问</span>
+          <span class="gname-vn">Câu hỏi 多 + 大 hỏi tuổi</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">你多大（了）？/ 你多大岁数？</span>
+        </div>
+        <p class="note-text">📝 多大 dùng để hỏi tuổi của người bằng tuổi hoặc nhỏ tuổi hơn. Với người lớn tuổi hơn, dùng 您多大年纪？</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">你多大了？</td>
+            <td class="ex-py">Nǐ duō dà le?</td>
+            <td class="ex-vn">Bạn bao nhiêu tuổi rồi?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">李老师多大了？</td>
+            <td class="ex-py">Lǐ lǎoshī duō dà le?</td>
+            <td class="ex-vn">Thầy Lý bao nhiêu tuổi rồi?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">你女儿多大了？</td>
+            <td class="ex-py">Nǐ nǚ'ér duō dà le?</td>
+            <td class="ex-vn">Con gái bạn bao nhiêu tuổi rồi?</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lesson-section" id="lesson6">
+    <div class="lesson-heading" style="background:#2ecc71">
+      <span class="lh-num">Bài 6</span>
+      <span class="lh-title">我会说汉语</span>
+      <span class="lh-count">3 điểm ngữ pháp</span>
+    </div>
+    
+    <div class="grammar-card" id="g6_1">
+      <div class="card-header" style="border-left: 5px solid #2ecc71">
+        <span class="gid">6.1</span>
+        <div class="gnames">
+          <span class="gname-zh">能愿动词「会」(1) — 学得会</span>
+          <span class="gname-vn">Động từ năng nguyện 会 (1) — khả năng học được</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">主语 + 会/不会 + 动词 (+ 宾语)</span>
+        </div>
+        <p class="note-text">📝 会 (huì) diễn tả khả năng có được qua học tập, luyện tập. Phủ định dùng 不会.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">我会说汉语。</td>
+            <td class="ex-py">Wǒ huì shuō Hànyǔ.</td>
+            <td class="ex-vn">Tôi biết nói tiếng Trung.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">她会做中国菜。</td>
+            <td class="ex-py">Tā huì zuò Zhōngguó cài.</td>
+            <td class="ex-vn">Cô ấy biết nấu món Trung Quốc.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">他不会写汉字。</td>
+            <td class="ex-py">Tā bú huì xiě Hànzì.</td>
+            <td class="ex-vn">Anh ấy không biết viết chữ Hán.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g6_2">
+      <div class="card-header" style="border-left: 5px solid #2ecc71">
+        <span class="gid">6.2</span>
+        <div class="gnames">
+          <span class="gname-zh">形容词谓语句</span>
+          <span class="gname-vn">Câu có vị ngữ là tính từ</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">主语 + (很/太/不) + 形容词</span>
+        </div>
+        <p class="note-text">📝 Tính từ có thể trực tiếp làm vị ngữ. Thường đi kèm phó từ chỉ mức độ như 很 (rất). Phủ định dùng 不 + tính từ.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">中国菜很好吃。</td>
+            <td class="ex-py">Zhōngguó cài hěn hǎochī.</td>
+            <td class="ex-vn">Món ăn Trung Quốc rất ngon.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">汉语不难。</td>
+            <td class="ex-py">Hànyǔ bù nán.</td>
+            <td class="ex-vn">Tiếng Trung không khó.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">今天天气很好。</td>
+            <td class="ex-py">Jīntiān tiānqì hěn hǎo.</td>
+            <td class="ex-vn">Thời tiết hôm nay rất đẹp.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g6_3">
+      <div class="card-header" style="border-left: 5px solid #2ecc71">
+        <span class="gid">6.3</span>
+        <div class="gnames">
+          <span class="gname-zh">疑问代词「怎么」(1)</span>
+          <span class="gname-vn">Đại từ nghi vấn 怎么 (1) — cách thức</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">这个字怎么读/写？</span>
+        </div>
+        <p class="note-text">📝 怎么 (zěnme) dùng trước động từ để hỏi cách thức thực hiện hành động.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">这个字怎么读？</td>
+            <td class="ex-py">Zhège zì zěnme dú?</td>
+            <td class="ex-vn">Chữ này đọc thế nào?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">汉字怎么写？</td>
+            <td class="ex-py">Hànzì zěnme xiě?</td>
+            <td class="ex-vn">Chữ Hán viết thế nào?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">这道菜怎么做？</td>
+            <td class="ex-py">Zhè dào cài zěnme zuò?</td>
+            <td class="ex-vn">Món này nấu như thế nào?</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lesson-section" id="lesson7">
+    <div class="lesson-heading" style="background:#1abc9c">
+      <span class="lh-num">Bài 7</span>
+      <span class="lh-title">今天几号？</span>
+      <span class="lh-count">3 điểm ngữ pháp</span>
+    </div>
+    
+    <div class="grammar-card" id="g7_1">
+      <div class="card-header" style="border-left: 5px solid #1abc9c">
+        <span class="gid">7.1</span>
+        <div class="gnames">
+          <span class="gname-zh">日期的表达(1)：月、日/号、星期</span>
+          <span class="gname-vn">Cách diễn tả ngày tháng (1): tháng, ngày, thứ</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">X月 + X日/号 + 星期X</span>
+        </div>
+        <p class="note-text">📝 Trình tự: từ đơn vị lớn đến nhỏ. Tháng dùng 月, ngày dùng 日 (viết) hoặc 号 (nói), thứ trong tuần dùng 星期 + số (星期一=Thứ Hai...星期日/天=Chủ Nhật).</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">今天是九月一号，星期三。</td>
+            <td class="ex-py">Jīntiān shì jiǔ yuè yī hào, xīngqī sān.</td>
+            <td class="ex-vn">Hôm nay là mùng 1 tháng 9, thứ Tư.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">明天是八月三十一号。</td>
+            <td class="ex-py">Míngtiān shì bā yuè sānshíyī hào.</td>
+            <td class="ex-vn">Ngày mai là 31 tháng 8.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">你的生日是几月几号？</td>
+            <td class="ex-py">Nǐ de shēngrì shì jǐ yuè jǐ hào?</td>
+            <td class="ex-vn">Sinh nhật bạn là ngày mấy tháng mấy?</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g7_2">
+      <div class="card-header" style="border-left: 5px solid #1abc9c">
+        <span class="gid">7.2</span>
+        <div class="gnames">
+          <span class="gname-zh">名词谓语句</span>
+          <span class="gname-vn">Câu có vị ngữ là danh từ</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">主语 + 时间词/数量词 (làm vị ngữ)</span>
+        </div>
+        <p class="note-text">📝 Trong tiếng Trung, danh từ chỉ thời gian hoặc số lượng có thể trực tiếp làm vị ngữ mà không cần 是. Thường gặp trong câu hỏi về ngày tháng, tuổi tác.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">今天九月一号。</td>
+            <td class="ex-py">Jīntiān jiǔ yuè yī hào.</td>
+            <td class="ex-vn">Hôm nay mùng 1 tháng 9.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">他今年三十岁。</td>
+            <td class="ex-py">Tā jīnnián sānshí suì.</td>
+            <td class="ex-vn">Anh ấy năm nay 30 tuổi.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">现在三点。</td>
+            <td class="ex-py">Xiànzài sān diǎn.</td>
+            <td class="ex-vn">Bây giờ 3 giờ.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g7_3">
+      <div class="card-header" style="border-left: 5px solid #1abc9c">
+        <span class="gid">7.3</span>
+        <div class="gnames">
+          <span class="gname-zh">连动句(1)：去 + 地方 + 做什么</span>
+          <span class="gname-vn">Câu liên động từ (1): 去 + nơi chốn + làm gì</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">主语 + 去 + 地方 + 动词 (+ 宾语)</span>
+        </div>
+        <p class="note-text">📝 Câu liên động từ có hai động từ trở lên, động từ sau diễn tả mục đích của động từ trước. Tân ngữ chỉ nơi chốn sau 去 có thể được lược bỏ.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">我去学校看书。</td>
+            <td class="ex-py">Wǒ qù xuéxiào kàn shū.</td>
+            <td class="ex-vn">Tôi đến trường đọc sách.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">她去商店买东西。</td>
+            <td class="ex-py">Tā qù shāngdiàn mǎi dōngxi.</td>
+            <td class="ex-vn">Cô ấy đến cửa hàng mua đồ.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">他去医院看医生。</td>
+            <td class="ex-py">Tā qù yīyuàn kàn yīshēng.</td>
+            <td class="ex-vn">Anh ấy đến bệnh viện khám bác sĩ.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lesson-section" id="lesson8">
+    <div class="lesson-heading" style="background:#3498db">
+      <span class="lh-num">Bài 8</span>
+      <span class="lh-title">我想喝茶</span>
+      <span class="lh-count">4 điểm ngữ pháp</span>
+    </div>
+    
+    <div class="grammar-card" id="g8_1">
+      <div class="card-header" style="border-left: 5px solid #3498db">
+        <span class="gid">8.1</span>
+        <div class="gnames">
+          <span class="gname-zh">能愿动词「想」</span>
+          <span class="gname-vn">Động từ năng nguyện 想</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">主语 + 想/不想 + 动词 (+ 宾语)</span>
+        </div>
+        <p class="note-text">📝 想 (xiǎng) diễn tả mong muốn, dự định muốn làm gì. Phủ định dùng 不想.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">我想喝茶。</td>
+            <td class="ex-py">Wǒ xiǎng hē chá.</td>
+            <td class="ex-vn">Tôi muốn uống trà.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">她想吃米饭。</td>
+            <td class="ex-py">Tā xiǎng chī mǐfàn.</td>
+            <td class="ex-vn">Cô ấy muốn ăn cơm.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">我不想去。</td>
+            <td class="ex-py">Wǒ bù xiǎng qù.</td>
+            <td class="ex-vn">Tôi không muốn đi.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g8_2">
+      <div class="card-header" style="border-left: 5px solid #3498db">
+        <span class="gid">8.2</span>
+        <div class="gnames">
+          <span class="gname-zh">疑问代词「多少」</span>
+          <span class="gname-vn">Đại từ nghi vấn 多少</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">多少 + (量词) + 名词？/ 名词 + 多少 + 钱？</span>
+        </div>
+        <p class="note-text">📝 多少 (duōshǎo) hỏi số lượng từ 10 trở lên, không bắt buộc có lượng từ. Cũng dùng để hỏi giá tiền.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">这个杯子多少钱？</td>
+            <td class="ex-py">Zhège bēizi duōshǎo qián?</td>
+            <td class="ex-vn">Cái cốc này bao nhiêu tiền?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">你有多少钱？</td>
+            <td class="ex-py">Nǐ yǒu duōshǎo qián?</td>
+            <td class="ex-vn">Bạn có bao nhiêu tiền?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">你们学校有多少学生？</td>
+            <td class="ex-py">Nǐmen xuéxiào yǒu duōshǎo xuésheng?</td>
+            <td class="ex-vn">Trường bạn có bao nhiêu học sinh?</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g8_3">
+      <div class="card-header" style="border-left: 5px solid #3498db">
+        <span class="gid">8.3</span>
+        <div class="gnames">
+          <span class="gname-zh">量词「个」、「口」</span>
+          <span class="gname-vn">Lượng từ 个 và 口</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">数词 + 个/口 + 名词</span>
+        </div>
+        <p class="note-text">📝 个 (gè) là lượng từ phổ thông nhất, dùng cho người, vật không có lượng từ riêng. 口 (kǒu) chuyên dùng để đếm người trong gia đình.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">我想买一个杯子。</td>
+            <td class="ex-py">Wǒ xiǎng mǎi yí ge bēizi.</td>
+            <td class="ex-vn">Tôi muốn mua một cái cốc.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">我家有三口人。</td>
+            <td class="ex-py">Wǒ jiā yǒu sān kǒu rén.</td>
+            <td class="ex-vn">Nhà tôi có ba người.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">她有两个朋友。</td>
+            <td class="ex-py">Tā yǒu liǎng ge péngyou.</td>
+            <td class="ex-vn">Cô ấy có hai người bạn.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g8_4">
+      <div class="card-header" style="border-left: 5px solid #3498db">
+        <span class="gid">8.4</span>
+        <div class="gnames">
+          <span class="gname-zh">钱数的表达</span>
+          <span class="gname-vn">Cách diễn đạt số tiền</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">X块 (Y毛) (Z分)</span>
+        </div>
+        <p class="note-text">📝 Đơn vị tiền Trung Quốc: 块 (kuài) = tệ (trong văn nói thay cho 元), 毛 = hào, 分 = xu. Đọc từ đơn vị lớn đến nhỏ.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">这个杯子二十八块。</td>
+            <td class="ex-py">Zhège bēizi èrshíbā kuài.</td>
+            <td class="ex-vn">Cái cốc này 28 tệ.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">一块五毛钱。</td>
+            <td class="ex-py">Yī kuài wǔ máo qián.</td>
+            <td class="ex-vn">1 tệ 5 hào.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">苹果三块一斤。</td>
+            <td class="ex-py">Píngguǒ sān kuài yī jīn.</td>
+            <td class="ex-vn">Táo 3 tệ một cân.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lesson-section" id="lesson9">
+    <div class="lesson-heading" style="background:#9b59b6">
+      <span class="lh-num">Bài 9</span>
+      <span class="lh-title">你儿子在哪儿工作？</span>
+      <span class="lh-count">4 điểm ngữ pháp</span>
+    </div>
+    
+    <div class="grammar-card" id="g9_1">
+      <div class="card-header" style="border-left: 5px solid #9b59b6">
+        <span class="gid">9.1</span>
+        <div class="gnames">
+          <span class="gname-zh">动词「在」</span>
+          <span class="gname-vn">Động từ 在</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">主语 + 在 + 地点</span>
+        </div>
+        <p class="note-text">📝 在 làm động từ chính, diễn tả người/vật đang ở tại nơi nào đó.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">小猫在哪儿？</td>
+            <td class="ex-py">Xiǎo māo zài nǎr?</td>
+            <td class="ex-vn">Con mèo ở đâu?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">他爸爸在医院。</td>
+            <td class="ex-py">Tā bàba zài yīyuàn.</td>
+            <td class="ex-vn">Bố anh ấy ở bệnh viện.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">书在桌子上。</td>
+            <td class="ex-py">Shū zài zhuōzi shang.</td>
+            <td class="ex-vn">Sách ở trên bàn.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g9_2">
+      <div class="card-header" style="border-left: 5px solid #9b59b6">
+        <span class="gid">9.2</span>
+        <div class="gnames">
+          <span class="gname-zh">疑问代词「哪儿」</span>
+          <span class="gname-vn">Đại từ nghi vấn 哪儿</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">人/物 + 在 + 哪儿？/ 去哪儿？</span>
+        </div>
+        <p class="note-text">📝 哪儿 (nǎr) hỏi về địa điểm 'ở đâu'. Có thể dùng sau động từ 在, 去, 来 v.v.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">你儿子在哪儿工作？</td>
+            <td class="ex-py">Nǐ érzi zài nǎr gōngzuò?</td>
+            <td class="ex-vn">Con trai bạn làm việc ở đâu?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">你去哪儿？</td>
+            <td class="ex-py">Nǐ qù nǎr?</td>
+            <td class="ex-vn">Bạn đi đâu?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">小狗在哪儿？</td>
+            <td class="ex-py">Xiǎo gǒu zài nǎr?</td>
+            <td class="ex-vn">Con chó ở đâu?</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g9_3">
+      <div class="card-header" style="border-left: 5px solid #9b59b6">
+        <span class="gid">9.3</span>
+        <div class="gnames">
+          <span class="gname-zh">介词「在」</span>
+          <span class="gname-vn">Giới từ 在</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">主语 + 在 + 地点 + 动词</span>
+        </div>
+        <p class="note-text">📝 在 làm giới từ, kết hợp với danh từ chỉ địa điểm tạo thành cụm giới từ bổ ngữ địa điểm, đứng trước động từ.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">我在学校工作。</td>
+            <td class="ex-py">Wǒ zài xuéxiào gōngzuò.</td>
+            <td class="ex-vn">Tôi làm việc ở trường.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">他在医院工作。</td>
+            <td class="ex-py">Tā zài yīyuàn gōngzuò.</td>
+            <td class="ex-vn">Anh ấy làm việc ở bệnh viện.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">她在家吃饭。</td>
+            <td class="ex-py">Tā zài jiā chīfàn.</td>
+            <td class="ex-vn">Cô ấy ăn cơm ở nhà.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g9_4">
+      <div class="card-header" style="border-left: 5px solid #9b59b6">
+        <span class="gid">9.4</span>
+        <div class="gnames">
+          <span class="gname-zh">疑问助词「呢」(2)</span>
+          <span class="gname-vn">Trợ từ nghi vấn 呢 (2) — hỏi vị trí</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">人/物 + 呢？</span>
+        </div>
+        <p class="note-text">📝 呢 đứng sau danh từ/đại từ hỏi về vị trí của người/vật ('… đâu rồi?'), thường tiếp nối sau khi đã trả lời về đối tượng khác.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">他爸爸呢？他在哪儿？</td>
+            <td class="ex-py">Tā bàba ne? Tā zài nǎr?</td>
+            <td class="ex-vn">Còn bố anh ấy? Ông ấy ở đâu?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">你的书呢？</td>
+            <td class="ex-py">Nǐ de shū ne?</td>
+            <td class="ex-vn">Sách của bạn đâu rồi?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">小猫呢？</td>
+            <td class="ex-py">Xiǎo māo ne?</td>
+            <td class="ex-vn">Con mèo đâu rồi?</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lesson-section" id="lesson10">
+    <div class="lesson-heading" style="background:#e91e8c">
+      <span class="lh-num">Bài 10</span>
+      <span class="lh-title">我能坐这儿吗？</span>
+      <span class="lh-count">4 điểm ngữ pháp</span>
+    </div>
+    
+    <div class="grammar-card" id="g10_1">
+      <div class="card-header" style="border-left: 5px solid #e91e8c">
+        <span class="gid">10.1</span>
+        <div class="gnames">
+          <span class="gname-zh">「有」字句：表示存在</span>
+          <span class="gname-vn">Câu có từ 有 — diễn tả sự tồn tại</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">地点 + 有 + 人/物</span>
+        </div>
+        <p class="note-text">📝 有 diễn tả sự tồn tại của người/vật ở một địa điểm. Phủ định dùng 没有 (méiyǒu).</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">桌子上有电脑和书。</td>
+            <td class="ex-py">Zhuōzi shang yǒu diànnǎo hé shū.</td>
+            <td class="ex-vn">Trên bàn có máy tính và sách.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">椅子下面没有猫。</td>
+            <td class="ex-py">Yǐzi xiàmian méiyǒu māo.</td>
+            <td class="ex-vn">Dưới ghế không có mèo.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">前面有一家商店。</td>
+            <td class="ex-py">Qiánmian yǒu yī jiā shāngdiàn.</td>
+            <td class="ex-vn">Phía trước có một cửa hàng.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g10_2">
+      <div class="card-header" style="border-left: 5px solid #e91e8c">
+        <span class="gid">10.2</span>
+        <div class="gnames">
+          <span class="gname-zh">连词「和」</span>
+          <span class="gname-vn">Liên từ 和</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">名词A + 和 + 名词B</span>
+        </div>
+        <p class="note-text">📝 和 (hé) nối hai danh từ/đại từ có cùng chức năng ngữ pháp trong câu. Không dùng 和 để nối hai vế câu (khác với 'và' trong tiếng Việt).</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">桌子上有电脑和书。</td>
+            <td class="ex-py">Zhuōzi shang yǒu diànnǎo hé shū.</td>
+            <td class="ex-vn">Trên bàn có máy tính và sách.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">我和她是同学。</td>
+            <td class="ex-py">Wǒ hé tā shì tóngxué.</td>
+            <td class="ex-vn">Tôi và cô ấy là bạn cùng lớp.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">爸爸和妈妈都在家。</td>
+            <td class="ex-py">Bàba hé māma dōu zài jiā.</td>
+            <td class="ex-vn">Bố và mẹ đều ở nhà.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g10_3">
+      <div class="card-header" style="border-left: 5px solid #e91e8c">
+        <span class="gid">10.3</span>
+        <div class="gnames">
+          <span class="gname-zh">能愿动词「能」</span>
+          <span class="gname-vn">Động từ năng nguyện 能</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">主语 + 能/不能 + 动词</span>
+        </div>
+        <p class="note-text">📝 能 (néng) diễn tả khả năng tự nhiên hoặc được phép làm gì đó (do điều kiện hoàn cảnh cho phép). Phủ định dùng 不能.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">我能坐这儿吗？</td>
+            <td class="ex-py">Wǒ néng zuò zhèr ma?</td>
+            <td class="ex-vn">Tôi có thể ngồi ở đây không?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">她不能去。</td>
+            <td class="ex-py">Tā bù néng qù.</td>
+            <td class="ex-vn">Cô ấy không thể đi.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">你能帮我吗？</td>
+            <td class="ex-py">Nǐ néng bāng wǒ ma?</td>
+            <td class="ex-vn">Bạn có thể giúp tôi không?</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g10_4">
+      <div class="card-header" style="border-left: 5px solid #e91e8c">
+        <span class="gid">10.4</span>
+        <div class="gnames">
+          <span class="gname-zh">用「请」的祈使句</span>
+          <span class="gname-vn">Câu cầu khiến với 请</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">请 + 动词 (+ 宾语)</span>
+        </div>
+        <p class="note-text">📝 请 (qǐng) đặt đầu câu để đưa ra yêu cầu lịch sự. Câu cầu khiến không cần chủ ngữ.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">请进！</td>
+            <td class="ex-py">Qǐng jìn!</td>
+            <td class="ex-vn">Mời vào!</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">请坐！</td>
+            <td class="ex-py">Qǐng zuò!</td>
+            <td class="ex-vn">Mời ngồi!</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">请问，洗手间在哪儿？</td>
+            <td class="ex-py">Qǐngwèn, xǐshǒujiān zài nǎr?</td>
+            <td class="ex-vn">Xin hỏi, nhà vệ sinh ở đâu?</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lesson-section" id="lesson11">
+    <div class="lesson-heading" style="background:#ff5722">
+      <span class="lh-num">Bài 11</span>
+      <span class="lh-title">现在几点？</span>
+      <span class="lh-count">3 điểm ngữ pháp</span>
+    </div>
+    
+    <div class="grammar-card" id="g11_1">
+      <div class="card-header" style="border-left: 5px solid #ff5722">
+        <span class="gid">11.1</span>
+        <div class="gnames">
+          <span class="gname-zh">时间的表达</span>
+          <span class="gname-vn">Cách diễn tả thời gian (giờ, phút)</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">X点 (Y分) / X点半</span>
+        </div>
+        <p class="note-text">📝 Giờ dùng 点 (diǎn), phút dùng 分 (fēn), nửa giờ dùng 半 (bàn). Khi phút < 10, thêm 零 (líng) trước. 15 phút = 一刻 (yī kè).</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">现在三点二十分。</td>
+            <td class="ex-py">Xiànzài sān diǎn èrshí fēn.</td>
+            <td class="ex-vn">Bây giờ là 3 giờ 20 phút.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">我七点半吃饭。</td>
+            <td class="ex-py">Wǒ qī diǎn bàn chīfàn.</td>
+            <td class="ex-vn">Tôi ăn cơm lúc 7 giờ rưỡi.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">电影八点开始。</td>
+            <td class="ex-py">Diànyǐng bā diǎn kāishǐ.</td>
+            <td class="ex-vn">Phim bắt đầu lúc 8 giờ.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g11_2">
+      <div class="card-header" style="border-left: 5px solid #ff5722">
+        <span class="gid">11.2</span>
+        <div class="gnames">
+          <span class="gname-zh">时间词做状语</span>
+          <span class="gname-vn">Từ chỉ thời gian làm trạng ngữ</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">主语 + 时间词 + 动词 / 时间词 + 主语 + 动词</span>
+        </div>
+        <p class="note-text">📝 Từ chỉ thời gian đặt trước vị ngữ hoặc đầu câu (trước chủ ngữ) làm trạng ngữ, không đặt sau động từ như tiếng Việt.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">我们中午吃饭。</td>
+            <td class="ex-py">Wǒmen zhōngwǔ chīfàn.</td>
+            <td class="ex-vn">Chúng tôi ăn trưa vào buổi trưa.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">明天我去学校。</td>
+            <td class="ex-py">Míngtiān wǒ qù xuéxiào.</td>
+            <td class="ex-vn">Ngày mai tôi đến trường.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">她下午三点回家。</td>
+            <td class="ex-py">Tā xiàwǔ sān diǎn huí jiā.</td>
+            <td class="ex-vn">Cô ấy về nhà lúc 3 giờ chiều.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g11_3">
+      <div class="card-header" style="border-left: 5px solid #ff5722">
+        <span class="gid">11.3</span>
+        <div class="gnames">
+          <span class="gname-zh">名词「前」</span>
+          <span class="gname-vn">Danh từ 前</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">时间/数量 + 前</span>
+        </div>
+        <p class="note-text">📝 前 (qián) dùng sau từ chỉ thời gian/số lượng để chỉ 'trước đó'. Ví dụ: 三天前 (3 ngày trước), 一年前 (1 năm trước).</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">电影开始前，我们先吃饭。</td>
+            <td class="ex-py">Diànyǐng kāishǐ qián, wǒmen xiān chīfàn.</td>
+            <td class="ex-vn">Trước khi phim bắt đầu, chúng ta ăn cơm trước.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">三天前我去北京了。</td>
+            <td class="ex-py">Sān tiān qián wǒ qù Běijīng le.</td>
+            <td class="ex-vn">Ba ngày trước tôi đã đi Bắc Kinh.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">一年前他是学生。</td>
+            <td class="ex-py">Yī nián qián tā shì xuésheng.</td>
+            <td class="ex-vn">Một năm trước anh ấy là sinh viên.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lesson-section" id="lesson12">
+    <div class="lesson-heading" style="background:#607d8b">
+      <span class="lh-num">Bài 12</span>
+      <span class="lh-title">明天天气怎么样？</span>
+      <span class="lh-count">4 điểm ngữ pháp</span>
+    </div>
+    
+    <div class="grammar-card" id="g12_1">
+      <div class="card-header" style="border-left: 5px solid #607d8b">
+        <span class="gid">12.1</span>
+        <div class="gnames">
+          <span class="gname-zh">疑问代词「怎么样」</span>
+          <span class="gname-vn">Đại từ nghi vấn 怎么样</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">主语 + 怎么样？</span>
+        </div>
+        <p class="note-text">📝 怎么样 (zěnmeyàng) hỏi về tính chất, trạng thái, tình hình, ý kiến. Thường dùng sau chủ ngữ.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">明天天气怎么样？</td>
+            <td class="ex-py">Míngtiān tiānqì zěnmeyàng?</td>
+            <td class="ex-vn">Thời tiết ngày mai thế nào?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">你的汉语怎么样？</td>
+            <td class="ex-py">Nǐ de Hànyǔ zěnmeyàng?</td>
+            <td class="ex-vn">Tiếng Trung của bạn thế nào?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">这个菜怎么样？</td>
+            <td class="ex-py">Zhège cài zěnmeyàng?</td>
+            <td class="ex-vn">Món ăn này thế nào?</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g12_2">
+      <div class="card-header" style="border-left: 5px solid #607d8b">
+        <span class="gid">12.2</span>
+        <div class="gnames">
+          <span class="gname-zh">主谓谓语句</span>
+          <span class="gname-vn">Câu có vị ngữ là kết cấu chủ-vị</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">大主语 + (小主语 + 谓语)</span>
+        </div>
+        <p class="note-text">📝 Vị ngữ của câu là một kết cấu chủ-vị (tiểu câu). Chủ ngữ lớn thường là đối tượng, chủ ngữ nhỏ là bộ phận của đối tượng đó.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">明天天气很热。</td>
+            <td class="ex-py">Míngtiān tiānqì hěn rè.</td>
+            <td class="ex-vn">Ngày mai thời tiết rất nóng.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">她身体很好。</td>
+            <td class="ex-py">Tā shēntǐ hěn hǎo.</td>
+            <td class="ex-vn">Sức khỏe của cô ấy rất tốt.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">这个苹果味道很好。</td>
+            <td class="ex-py">Zhège píngguǒ wèidào hěn hǎo.</td>
+            <td class="ex-vn">Quả táo này mùi vị rất tốt.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g12_3">
+      <div class="card-header" style="border-left: 5px solid #607d8b">
+        <span class="gid">12.3</span>
+        <div class="gnames">
+          <span class="gname-zh">程度副词「太……了」</span>
+          <span class="gname-vn">Phó từ chỉ mức độ 太……了</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">主语 + 太 + 形容词/动词 + 了</span>
+        </div>
+        <p class="note-text">📝 太……了 biểu thị mức độ quá mức, có thể mang sắc thái khen, chê hoặc phàn nàn tùy ngữ cảnh.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">今天太热了！</td>
+            <td class="ex-py">Jīntiān tài rè le!</td>
+            <td class="ex-vn">Hôm nay nóng quá!</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">这个苹果太贵了。</td>
+            <td class="ex-py">Zhège píngguǒ tài guì le.</td>
+            <td class="ex-vn">Quả táo này đắt quá.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">太好了！</td>
+            <td class="ex-py">Tài hǎo le!</td>
+            <td class="ex-vn">Tốt quá! / Tuyệt vời!</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g12_4">
+      <div class="card-header" style="border-left: 5px solid #607d8b">
+        <span class="gid">12.4</span>
+        <div class="gnames">
+          <span class="gname-zh">能愿动词「会」(2) — 可能性</span>
+          <span class="gname-vn">Động từ năng nguyện 会 (2) — khả năng xảy ra</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">主语 + 会/不会 + 动词</span>
+        </div>
+        <p class="note-text">📝 会 dùng để diễn tả khả năng một sự kiện sẽ xảy ra trong tương lai (dự đoán). Khác với 会(1) là học được kỹ năng.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">明天会下雨。</td>
+            <td class="ex-py">Míngtiān huì xià yǔ.</td>
+            <td class="ex-vn">Ngày mai sẽ có mưa.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">他今天不会来。</td>
+            <td class="ex-py">Tā jīntiān bú huì lái.</td>
+            <td class="ex-vn">Hôm nay anh ấy sẽ không đến.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">下午天气会变好。</td>
+            <td class="ex-py">Xiàwǔ tiānqì huì biàn hǎo.</td>
+            <td class="ex-vn">Buổi chiều thời tiết sẽ trở nên đẹp hơn.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lesson-section" id="lesson13">
+    <div class="lesson-heading" style="background:#00bcd4">
+      <span class="lh-num">Bài 13</span>
+      <span class="lh-title">他在学做中国菜呢</span>
+      <span class="lh-count">4 điểm ngữ pháp</span>
+    </div>
+    
+    <div class="grammar-card" id="g13_1">
+      <div class="card-header" style="border-left: 5px solid #00bcd4">
+        <span class="gid">13.1</span>
+        <div class="gnames">
+          <span class="gname-zh">叹词「喂」</span>
+          <span class="gname-vn">Từ cảm thán 喂</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">喂！+ 句子</span>
+        </div>
+        <p class="note-text">📝 喂 (wèi) là từ cảm thán dùng khi gọi điện thoại (A-lô!) hoặc gọi ai đó ('Này!'). Đặt đầu câu.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">喂，你好！我是大卫。</td>
+            <td class="ex-py">Wèi, nǐ hǎo! Wǒ shì Dàwèi.</td>
+            <td class="ex-vn">A-lô, xin chào! Tôi là David.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">喂，请问李老师在吗？</td>
+            <td class="ex-py">Wèi, qǐngwèn Lǐ lǎoshī zài ma?</td>
+            <td class="ex-vn">A-lô, xin hỏi thầy Lý có ở đó không?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">喂，你在哪儿？</td>
+            <td class="ex-py">Wèi, nǐ zài nǎr?</td>
+            <td class="ex-vn">Này, bạn đang ở đâu vậy?</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g13_2">
+      <div class="card-header" style="border-left: 5px solid #00bcd4">
+        <span class="gid">13.2</span>
+        <div class="gnames">
+          <span class="gname-zh">「在……呢」表示正在进行</span>
+          <span class="gname-vn">在……呢 diễn tả hành động đang xảy ra</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">主语 + 在 + 动词 (+ 宾语) + 呢</span>
+        </div>
+        <p class="note-text">📝 在……呢 là cấu trúc tiến hành thể trong tiếng Trung. 在 đứng trước động từ, 呢 đứng cuối câu. Có thể dùng 在 hoặc 呢 một mình.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">他在学做中国菜呢。</td>
+            <td class="ex-py">Tā zài xué zuò Zhōngguó cài ne.</td>
+            <td class="ex-vn">Anh ấy đang học nấu món Trung Quốc.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">她在看电视呢。</td>
+            <td class="ex-py">Tā zài kàn diànshì ne.</td>
+            <td class="ex-vn">Cô ấy đang xem tivi.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">我在吃饭，等一下。</td>
+            <td class="ex-py">Wǒ zài chīfàn, děng yīxià.</td>
+            <td class="ex-vn">Tôi đang ăn cơm, chờ tí.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g13_3">
+      <div class="card-header" style="border-left: 5px solid #00bcd4">
+        <span class="gid">13.3</span>
+        <div class="gnames">
+          <span class="gname-zh">电话号码的表达</span>
+          <span class="gname-vn">Cách đọc số điện thoại</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">逐个数字读 (đọc từng số) | 1 đọc là 幺 (yāo)</span>
+        </div>
+        <p class="note-text">📝 Số điện thoại đọc từng chữ số. Số 1 thường đọc là 幺 (yāo) thay vì 一 (yī) để tránh nhầm lẫn với 七 (qī).</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">我的电话是幺三幺。</td>
+            <td class="ex-py">Wǒ de diànhuà shì yāo sān yāo...</td>
+            <td class="ex-vn">Số điện thoại của tôi là 1 3 1...</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">请给我你的电话号码。</td>
+            <td class="ex-py">Qǐng gěi wǒ nǐ de diànhuà hàomǎ.</td>
+            <td class="ex-vn">Cho tôi số điện thoại của bạn.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">他的号码是一三八幺幺二三四五。</td>
+            <td class="ex-py">Tā de hàomǎ shì yāo sān bā yāo yāo...</td>
+            <td class="ex-vn">Số của anh ấy là 138 1 1...</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g13_4">
+      <div class="card-header" style="border-left: 5px solid #00bcd4">
+        <span class="gid">13.4</span>
+        <div class="gnames">
+          <span class="gname-zh">语气助词「吧」</span>
+          <span class="gname-vn">Trợ từ ngữ khí 吧</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">句子 + 吧</span>
+        </div>
+        <p class="note-text">📝 吧 đặt cuối câu thể hiện phỏng đoán, thương lượng, đề nghị hoặc nhẹ nhàng yêu cầu. Dịch: 'nhỉ', 'nhé', 'đi'.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">你是老师吧？</td>
+            <td class="ex-py">Nǐ shì lǎoshī ba?</td>
+            <td class="ex-vn">Bạn là giáo viên nhỉ?</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">我们一起去吧！</td>
+            <td class="ex-py">Wǒmen yīqǐ qù ba!</td>
+            <td class="ex-vn">Chúng ta cùng đi nhé!</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">明天你来吧。</td>
+            <td class="ex-py">Míngtiān nǐ lái ba.</td>
+            <td class="ex-vn">Ngày mai bạn hãy đến nhé.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lesson-section" id="lesson14">
+    <div class="lesson-heading" style="background:#8bc34a">
+      <span class="lh-num">Bài 14</span>
+      <span class="lh-title">她买了不少衣服</span>
+      <span class="lh-count">4 điểm ngữ pháp</span>
+    </div>
+    
+    <div class="grammar-card" id="g14_1">
+      <div class="card-header" style="border-left: 5px solid #8bc34a">
+        <span class="gid">14.1</span>
+        <div class="gnames">
+          <span class="gname-zh">「了」表发生或完成</span>
+          <span class="gname-vn">了 diễn tả sự việc đã xảy ra hoặc hoàn thành</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">主语 + 动词 + 了 + (宾语) | 动词 + 了 + 数量短语 + 宾语</span>
+        </div>
+        <p class="note-text">📝 了 đứng sau động từ biểu thị hành động đã hoàn thành hoặc đã xảy ra. Phủ định dùng 没(有) + động từ (bỏ 了).</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">她买了不少衣服。</td>
+            <td class="ex-py">Tā mǎi le bù shǎo yīfu.</td>
+            <td class="ex-vn">Cô ấy đã mua nhiều quần áo.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">我吃了一碗米饭。</td>
+            <td class="ex-py">Wǒ chī le yī wǎn mǐfàn.</td>
+            <td class="ex-vn">Tôi đã ăn một bát cơm.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">他没去学校。</td>
+            <td class="ex-py">Tā méi qù xuéxiào.</td>
+            <td class="ex-vn">Anh ấy đã không đến trường.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g14_2">
+      <div class="card-header" style="border-left: 5px solid #8bc34a">
+        <span class="gid">14.2</span>
+        <div class="gnames">
+          <span class="gname-zh">名词「后」</span>
+          <span class="gname-vn">Danh từ 后</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">时间/数量 + 后</span>
+        </div>
+        <p class="note-text">📝 后 (hòu) đứng sau từ chỉ thời gian/số lượng, diễn tả 'sau đó/sau khi'. Ví dụ: 三天后 (3 ngày sau), 一小时后 (1 tiếng sau).</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">四十分钟后他回来。</td>
+            <td class="ex-py">Sìshí fēnzhōng hòu tā huílai.</td>
+            <td class="ex-vn">40 phút sau anh ấy sẽ quay lại.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">三天后我去北京。</td>
+            <td class="ex-py">Sān tiān hòu wǒ qù Běijīng.</td>
+            <td class="ex-vn">Ba ngày nữa tôi đi Bắc Kinh.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">吃饭后，我们去看电影。</td>
+            <td class="ex-py">Chīfàn hòu, wǒmen qù kàn diànyǐng.</td>
+            <td class="ex-vn">Sau khi ăn, chúng ta đi xem phim.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g14_3">
+      <div class="card-header" style="border-left: 5px solid #8bc34a">
+        <span class="gid">14.3</span>
+        <div class="gnames">
+          <span class="gname-zh">语气助词「啊」</span>
+          <span class="gname-vn">Trợ từ ngữ khí 啊</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">句子 + 啊</span>
+        </div>
+        <p class="note-text">📝 啊 đặt cuối câu biểu thị cảm xúc (ngạc nhiên, khen ngợi, than thở...). Cách đọc thay đổi theo âm cuối của âm tiết trước.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">你的衣服太漂亮了啊！</td>
+            <td class="ex-py">Nǐ de yīfu tài piàoliang le a!</td>
+            <td class="ex-vn">Quần áo của bạn đẹp quá!</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">好啊！我们走吧。</td>
+            <td class="ex-py">Hǎo a! Wǒmen zǒu ba.</td>
+            <td class="ex-vn">Được thôi! Chúng ta đi nào.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">这里的水果很便宜啊。</td>
+            <td class="ex-py">Zhèlǐ de shuǐguǒ hěn piányí a.</td>
+            <td class="ex-vn">Hoa quả ở đây rẻ thật nhỉ.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g14_4">
+      <div class="card-header" style="border-left: 5px solid #8bc34a">
+        <span class="gid">14.4</span>
+        <div class="gnames">
+          <span class="gname-zh">副词「都」</span>
+          <span class="gname-vn">Phó từ 都</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">都 + 动词/形容词 (对前面所有主语/宾语总括)</span>
+        </div>
+        <p class="note-text">📝 都 (dōu) đứng trước động từ/tính từ, bao gộp tất cả đối tượng được nhắc trước đó. Đối tượng bao gộp phải đứng TRƯỚC 都.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">这些都是王方的东西。</td>
+            <td class="ex-py">Zhèxiē dōu shì Wáng Fāng de dōngxi.</td>
+            <td class="ex-vn">Những thứ này đều là đồ của Vương Phương.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">他们都是学生。</td>
+            <td class="ex-py">Tāmen dōu shì xuésheng.</td>
+            <td class="ex-vn">Họ đều là học sinh.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">爸爸和妈妈都在家。</td>
+            <td class="ex-py">Bàba hé māma dōu zài jiā.</td>
+            <td class="ex-vn">Bố và mẹ đều ở nhà.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lesson-section" id="lesson15">
+    <div class="lesson-heading" style="background:#ff9800">
+      <span class="lh-num">Bài 15</span>
+      <span class="lh-title">我是坐飞机来的</span>
+      <span class="lh-count">2 điểm ngữ pháp</span>
+    </div>
+    
+    <div class="grammar-card" id="g15_1">
+      <div class="card-header" style="border-left: 5px solid #ff9800">
+        <span class="gid">15.1</span>
+        <div class="gnames">
+          <span class="gname-zh">「是……的」句：强调时间、地点、方式</span>
+          <span class="gname-vn">Câu 是……的 nhấn mạnh thời gian, địa điểm, cách thức</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">主语 + 是 + (时间/地点/方式) + 动词 + 的</span>
+        </div>
+        <p class="note-text">📝 Cấu trúc 是……的 nhấn mạnh thời gian, địa điểm hoặc cách thức của hành động đã xảy ra. 是 có thể lược bỏ trong câu khẳng định.</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">我是坐飞机来的。</td>
+            <td class="ex-py">Wǒ shì zuò fēijī lái de.</td>
+            <td class="ex-vn">Tôi đến bằng máy bay.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">他是昨天来的。</td>
+            <td class="ex-py">Tā shì zuótiān lái de.</td>
+            <td class="ex-vn">Anh ấy đến hôm qua.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">我们是在学校认识的。</td>
+            <td class="ex-py">Wǒmen shì zài xuéxiào rènshi de.</td>
+            <td class="ex-vn">Chúng tôi quen nhau ở trường.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grammar-card" id="g15_2">
+      <div class="card-header" style="border-left: 5px solid #ff9800">
+        <span class="gid">15.2</span>
+        <div class="gnames">
+          <span class="gname-zh">日期的表达(2)：年、月、日/号、星期</span>
+          <span class="gname-vn">Cách diễn tả ngày tháng (2): năm, tháng, ngày, thứ</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="jiegou-box">
+          <span class="jiegou-label">Cấu trúc</span>
+          <span class="jiegou-text">X年 + X月 + X日/号 + 星期X</span>
+        </div>
+        <p class="note-text">📝 Khi đọc năm, đọc từng chữ số rồi thêm 年. Trình tự đầy đủ: năm → tháng → ngày → thứ (từ lớn đến nhỏ).</p>
+        <div class="example-wrap">
+          <div class="ex-label">💬 Ví dụ</div>
+          <table class="ex-table">
+          <tr>
+            <td class="ex-zh">我们是二〇一一年九月认识的。</td>
+            <td class="ex-py">Wǒmen shì èr líng yī yī nián jiǔ yuè rènshi de.</td>
+            <td class="ex-vn">Chúng tôi quen nhau vào tháng 9 năm 2011.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">今天是二〇二六年五月十六号，星期六。</td>
+            <td class="ex-py">Jīntiān shì èr líng èr liù nián wǔ yuè shíliù hào, xīngqīliù.</td>
+            <td class="ex-vn">Hôm nay là thứ Bảy, ngày 16 tháng 5 năm 2026.</td>
+          </tr>
+          <tr>
+            <td class="ex-zh">我的生日是一九九五年三月八号。</td>
+            <td class="ex-py">Wǒ de shēngrì shì yījiǔjiǔwǔ nián sān yuè bā hào.</td>
+            <td class="ex-vn">Sinh nhật của tôi là ngày 8 tháng 3 năm 1995.</td>
+          </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="no-result" id="no-result">Không tìm thấy ngữ pháp phù hợp.</div>
+</div>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Lên đầu">↑</button>
+
+<script>
+function filterGrammar() {
+  const q = document.getElementById('gram-search').value.toLowerCase();
+  let visible = 0;
+
+  document.querySelectorAll('.grammar-card').forEach(card => {
+    const text = card.textContent.toLowerCase();
+    const show = text.includes(q);
+    card.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+
+  // Show/hide lesson sections
+  document.querySelectorAll('.lesson-section').forEach(section => {
+    const anyVisible = [...section.querySelectorAll('.grammar-card')].some(c => c.style.display !== 'none');
+    section.style.display = anyVisible ? '' : 'none';
+  });
+
+  document.getElementById('result-count').textContent = q 
+    ? `Tìm thấy ${visible} điểm ngữ pháp` 
+    : `Đang hiển thị 45 điểm ngữ pháp`;
+  document.getElementById('no-result').style.display = visible === 0 ? 'block' : 'none';
+}
+
+// Back to top button
+window.addEventListener('scroll', () => {
+  document.getElementById('backTop').classList.toggle('show', window.scrollY > 300);
+});
+
+// Smooth scroll for TOC
+document.querySelectorAll('.toc-item').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
+</body>
+</html>
